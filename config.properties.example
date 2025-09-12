@@ -1,0 +1,32 @@
+# Configuração de Exemplo para Hikvision DS-K1T671TMW
+# Copie este arquivo para config.properties e ajuste os valores
+
+# Configurações do Dispositivo
+device.ip=192.168.1.100
+device.username=admin
+device.password=password123
+device.port=80
+
+# Configurações de Imagem
+image.background.path=/path/to/background.jpg
+image.overlay.path=/path/to/overlay.png
+image.wallpaper.path=/path/to/wallpaper.jpg
+image.logo.path=/path/to/logo.png
+
+# Configurações de Tema
+theme.colorscheme=dark
+theme.fontsize=medium
+theme.language=pt-BR
+theme.displaymode=fullscreen
+
+# Configurações de Canal
+video.channel.default=1
+video.overlay.enabled=true
+
+# Configurações de Timeout
+connection.timeout=30000
+read.timeout=60000
+
+# Configurações de Log
+log.level=INFO
+log.file=logs/hikvision-api.log
