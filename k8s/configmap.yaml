@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: controle-acesso-config
+  namespace: controle-acesso
+data:
+  application.yml: |
+    spring:
+      profiles:
+        active: k8s
+      datasource:
+        url: jdbc:postgresql://postgres-service:5432/controle_acesso
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+      data:
+        redis:
+          host: redis-service
+          port: 6379
+      kafka:
+        bootstrap-servers: kafka-service:9092
+      minio:
+        endpoint: http://minio-service:9000
+        access-key: ${MINIO_ACCESS_KEY}
+        secret-key: ${MINIO_SECRET_KEY}
+    server:
+      port: 8080
+    logging:
+      level:
+        com.controleacesso: INFO
+      pattern:
+        file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
