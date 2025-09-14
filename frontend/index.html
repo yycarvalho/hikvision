@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Acesso</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt me-2"></i>
+                Controle de Acesso
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pessoas">
+                            <i class="fas fa-users me-1"></i>Pessoas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#equipamentos">
+                            <i class="fas fa-camera me-1"></i>Equipamentos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#eventos">
+                            <i class="fas fa-history me-1"></i>Eventos
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Configurações</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Sair</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2">
+                <div class="list-group">
+                    <a href="#dashboard" class="list-group-item list-group-item-action active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a href="#pessoas" class="list-group-item list-group-item-action" data-section="pessoas">
+                        <i class="fas fa-users me-2"></i>Pessoas
+                    </a>
+                    <a href="#equipamentos" class="list-group-item list-group-item-action" data-section="equipamentos">
+                        <i class="fas fa-camera me-2"></i>Equipamentos
+                    </a>
+                    <a href="#eventos" class="list-group-item list-group-item-action" data-section="eventos">
+                        <i class="fas fa-history me-2"></i>Eventos
+                    </a>
+                    <a href="#relatorios" class="list-group-item list-group-item-action" data-section="relatorios">
+                        <i class="fas fa-chart-bar me-2"></i>Relatórios
+                    </a>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-md-9 col-lg-10">
+                <!-- Dashboard Section -->
+                <div id="dashboard-section" class="content-section">
+                    <h2><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h2>
+                    
+                    <!-- Stats Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="card-title" id="total-pessoas">0</h4>
+                                            <p class="card-text">Pessoas Cadastradas</p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-users fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="card-title" id="equipamentos-online">0</h4>
+                                            <p class="card-text">Equipamentos Online</p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-camera fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="card-title" id="eventos-hoje">0</h4>
+                                            <p class="card-text">Eventos Hoje</p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-history fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h4 class="card-title" id="acessos-sucesso">0%</h4>
+                                            <p class="card-text">Taxa de Sucesso</p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-check-circle fa-2x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Events -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-clock me-2"></i>Eventos Recentes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Data/Hora</th>
+                                            <th>Pessoa</th>
+                                            <th>Equipamento</th>
+                                            <th>Tipo</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-events">
+                                        <!-- Dados carregados via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pessoas Section -->
+                <div id="pessoas-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-users me-2"></i>Gestão de Pessoas</h2>
+                        <button class="btn btn-primary" onclick="showAddPersonModal()">
+                            <i class="fas fa-plus me-2"></i>Nova Pessoa
+                        </button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="search-name" placeholder="Buscar por nome...">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="filter-type">
+                                        <option value="">Todos os tipos</option>
+                                        <option value="MORADOR">Morador</option>
+                                        <option value="FUNCIONARIO">Funcionário</option>
+                                        <option value="VISITANTE">Visitante</option>
+                                        <option value="PRESTADOR">Prestador</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="filter-status">
+                                        <option value="">Todos os status</option>
+                                        <option value="true">Ativo</option>
+                                        <option value="false">Inativo</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-outline-primary w-100" onclick="searchPeople()">
+                                        <i class="fas fa-search"></i> Buscar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- People Table -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>CPF</th>
+                                            <th>Email</th>
+                                            <th>Tipo</th>
+                                            <th>Status</th>
+                                            <th>Template Facial</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="people-table">
+                                        <!-- Dados carregados via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Equipamentos Section -->
+                <div id="equipamentos-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-camera me-2"></i>Gestão de Equipamentos</h2>
+                        <button class="btn btn-primary" onclick="showAddEquipmentModal()">
+                            <i class="fas fa-plus me-2"></i>Novo Equipamento
+                        </button>
+                    </div>
+
+                    <!-- Equipment Table -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>IP</th>
+                                            <th>Tipo</th>
+                                            <th>Status</th>
+                                            <th>Última Comunicação</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="equipment-table">
+                                        <!-- Dados carregados via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eventos Section -->
+                <div id="eventos-section" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-history me-2"></i>Eventos de Acesso</h2>
+                        <button class="btn btn-success" onclick="exportEvents()">
+                            <i class="fas fa-download me-2"></i>Exportar
+                        </button>
+                    </div>
+
+                    <!-- Event Filters -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" id="filter-date-from">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" id="filter-date-to">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="filter-event-type">
+                                        <option value="">Todos os tipos</option>
+                                        <option value="ENTRADA">Entrada</option>
+                                        <option value="SAIDA">Saída</option>
+                                        <option value="FALHA_BIOMETRICA">Falha Biométrica</option>
+                                        <option value="ACESSO_NEGADO">Acesso Negado</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-outline-primary w-100" onclick="filterEvents()">
+                                        <i class="fas fa-filter"></i> Filtrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events Table -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Data/Hora</th>
+                                            <th>Pessoa</th>
+                                            <th>Equipamento</th>
+                                            <th>Tipo</th>
+                                            <th>Método</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="events-table">
+                                        <!-- Dados carregados via JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Person Modal -->
+    <div class="modal fade" id="addPersonModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nova Pessoa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addPersonForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="person-name" class="form-label">Nome *</label>
+                                    <input type="text" class="form-control" id="person-name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="person-cpf" class="form-label">CPF</label>
+                                    <input type="text" class="form-control" id="person-cpf" maxlength="11">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="person-phone" class="form-label">Telefone</label>
+                                    <input type="text" class="form-control" id="person-phone">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="person-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="person-email">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="person-type" class="form-label">Tipo de Pessoa *</label>
+                                    <select class="form-select" id="person-type" required>
+                                        <option value="">Selecione...</option>
+                                        <option value="MORADOR">Morador</option>
+                                        <option value="FUNCIONARIO">Funcionário</option>
+                                        <option value="VISITANTE">Visitante</option>
+                                        <option value="PRESTADOR">Prestador de Serviço</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="person-birth" class="form-label">Data de Nascimento</label>
+                                    <input type="date" class="form-control" id="person-birth">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="person-notes" class="form-label">Observações</label>
+                            <textarea class="form-control" id="person-notes" rows="3"></textarea>
+                        </div>
+                        
+                        <!-- Photo Upload Section -->
+                        <div class="mb-3">
+                            <label class="form-label">Foto da Pessoa</label>
+                            <div class="photo-upload-container">
+                                <div id="photo-preview" class="photo-preview">
+                                    <i class="fas fa-camera fa-3x text-muted"></i>
+                                    <p class="text-muted">Clique para adicionar foto</p>
+                                </div>
+                                <input type="file" id="photo-input" accept="image/*" style="display: none;">
+                                <button type="button" class="btn btn-outline-primary" onclick="capturePhoto()">
+                                    <i class="fas fa-camera me-2"></i>Tirar Foto
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="savePerson()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Capture Modal -->
+    <div class="modal fade" id="photoCaptureModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Capturar Foto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="camera-container">
+                        <video id="camera-video" autoplay playsinline style="width: 100%; max-width: 500px;"></video>
+                        <canvas id="photo-canvas" style="display: none;"></canvas>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-success me-2" onclick="capturePhotoFromCamera()">
+                            <i class="fas fa-camera me-2"></i>Capturar
+                        </button>
+                        <button class="btn btn-secondary" onclick="stopCamera()">
+                            <i class="fas fa-stop me-2"></i>Parar Câmera
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
